@@ -10,10 +10,8 @@ plt.rcParams["axes.titlesize"] = 14
 plt.rcParams["axes.titleweight"] = "bold"
 plt.rcParams["axes.labelsize"] = 11
 
-DATA_DIR = "../data"
 
 def human_format(num, _pos=None):
-    """Format large numbers as 1.2M / 3.4K for axis ticks."""
     num = float(num)
     for unit in ["", "K", "M", "B"]:
         if abs(num) < 1000:
@@ -23,11 +21,11 @@ def human_format(num, _pos=None):
 
 
 
-country_latest = pd.read_csv(r"C:\Users\Shreesh Poojary\Shree Code\Projects\Data Analytics\Covid-19/country_wise_latest.csv",engine="python")
-daily_full = pd.read_csv(r"C:\Users\Shreesh Poojary\Shree Code\Projects\Data Analytics\Covid-19/covid_19_clean_complete.csv", parse_dates=["Date"],engine="python")
-day_wise = pd.read_csv(r"C:\Users\Shreesh Poojary\Shree Code\Projects\Data Analytics\Covid-19/day_wise.csv", parse_dates=["Date"],engine="python")
-full_grouped = pd.read_csv(r"C:\Users\Shreesh Poojary\Shree Code\Projects\Data Analytics\Covid-19/full_grouped.csv", parse_dates=["Date"],engine="python")
-worldometer = pd.read_csv(r"C:\Users\Shreesh Poojary\Shree Code\Projects\Data Analytics\Covid-19/worldometer_data.csv",engine="python")
+country_latest = pd.read_csv("Covid-19/country_wise_latest.csv",engine="python")
+daily_full = pd.read_csv("Covid-19/covid_19_clean_complete.csv", parse_dates=["Date"],engine="python")
+day_wise = pd.read_csv("Covid-19/day_wise.csv", parse_dates=["Date"],engine="python")
+full_grouped = pd.read_csv("Covid-19/full_grouped.csv", parse_dates=["Date"],engine="python")
+worldometer = pd.read_csv("Covid-19/worldometer_data.csv",engine="python")
 
 for name, df in [("country_wise_latest", country_latest), ("covid_19_clean_complete", daily_full),
                   ("day_wise", day_wise), ("full_grouped", full_grouped), ("worldometer_data", worldometer)]:
@@ -104,7 +102,7 @@ plt.show()
 day_wise["New cases 7d avg"] = day_wise["New cases"].rolling(7).mean()
 day_wise["New deaths 7d avg"] = day_wise["New deaths"].rolling(7).mean()
 
-fig, axes = plt.subplots(2, 1, figsize=(11, 8), sharex=True)
+fig, axes = plt.subplots(2, 1, figsize=(11, 6), sharex=True)
 axes[0].bar(day_wise["Date"], day_wise["New cases"], color="#4C72B0", alpha=0.35, label="Daily new cases")
 axes[0].plot(day_wise["Date"], day_wise["New cases 7d avg"], color="#08306B", linewidth=2.4, label="7-day average")
 axes[0].set_title("Daily New Confirmed Cases (Global)")
@@ -123,7 +121,7 @@ plt.show()
 top10_confirmed = country_latest.nlargest(10, "Confirmed").sort_values("Confirmed")
 top10_deaths = country_latest.nlargest(10, "Deaths").sort_values("Deaths")
 
-fig, axes = plt.subplots(1, 2, figsize=(14, 6))
+fig, axes = plt.subplots(1, 2, figsize=(11, 6))
 axes[0].barh(top10_confirmed["Country/Region"], top10_confirmed["Confirmed"], color=sns.color_palette("Blues_r", 10))
 axes[0].set_title("Top 10 Countries by Confirmed Cases")
 axes[0].xaxis.set_major_formatter(mticker.FuncFormatter(human_format))
@@ -140,7 +138,7 @@ significant = country_latest[country_latest["Confirmed"] >= 1000].copy()
 top10_cfr = significant.nlargest(10, "Deaths / 100 Cases").sort_values("Deaths / 100 Cases")
 top10_recovery = significant.nlargest(10, "Recovered / 100 Cases").sort_values("Recovered / 100 Cases")
 
-fig, axes = plt.subplots(1, 2, figsize=(14, 6))
+fig, axes = plt.subplots(1, 2, figsize=(11, 6))
 axes[0].barh(top10_cfr["Country/Region"], top10_cfr["Deaths / 100 Cases"], color=sns.color_palette("OrRd", 10))
 axes[0].set_title("Highest Case Fatality Rate\n(countries with ≥1,000 cases)")
 axes[0].set_xlabel("Deaths per 100 cases (%)")
